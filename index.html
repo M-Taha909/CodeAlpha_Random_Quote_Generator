@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Random Quote Generator</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <meta name="theme-color" content="#1e293b">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="mobile-app-frame">
+        <header class="app-bar">
+            <h1>Daily Quotes</h1>
+            <button id="view-favorites-btn" class="btn btn-sm btn-light">Saved (<span id="fav-count">0</span>)</button>
+        </header>
+
+        <main class="app-body">
+            <div class="filter-row">
+                <label for="category-select">Topic:</label>
+                <select id="category-select" class="dropdown-filter">
+                    <option value="all">All Topics</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Science">Science</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Perseverance">Perseverance</option>
+                    <option value="Leadership">Leadership</option>
+                    <option value="Wisdom">Wisdom</option>
+                </select>
+            </div>
+
+            <div class="quote-display-card">
+                <div class="quote-meta-row">
+                    <span class="category-tag" id="quote-category">Technology</span>
+                    <button id="favorite-toggle-btn" class="fav-icon-btn" title="Save to favorites">Save</button>
+                </div>
+
+                <div class="quote-text-container">
+                    <span class="quote-char">&ldquo;</span>
+                    <p id="quote-text" class="quote-text">Loading inspirational quote...</p>
+                    <span class="quote-char closing">&rdquo;</span>
+                </div>
+
+                <div class="quote-author-row">
+                    <span class="author-dash"></span>
+                    <span id="quote-author" class="quote-author">Author</span>
+                </div>
+            </div>
+
+            <div class="primary-controls">
+                <button id="copy-btn" class="btn btn-secondary">Copy Text</button>
+                <button id="new-quote-btn" class="btn btn-primary">New Quote</button>
+            </div>
+
+            <div id="toast-message" class="toast">Copied to clipboard</div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="favorites-modal">
+        <div class="modal-sheet">
+            <div class="modal-sheet-header">
+                <h2>Saved Quotes</h2>
+                <button id="close-modal-btn" class="close-x-btn">&times;</button>
+            </div>
+            <ul id="favorites-list" class="favorites-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
